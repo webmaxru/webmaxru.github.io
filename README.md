@@ -38,7 +38,9 @@ python3 -m http.server -d dist 8000   # http://localhost:8000
 
 ## SEO / agent layer
 
-Semantic HTML + landmarks, canonical, OpenGraph/Twitter, JSON-LD (`Person`, `WebSite`+`SearchAction`, `ItemList`, `Blog`/`BlogPosting`, session `Event`s), `llms.txt`, `robots.txt`, sitemap, agent-readable `/data/*.json` (incl. generated `search-index.json`, `sections.json`), works fully without JS.
+Semantic HTML + landmarks, canonical, OpenGraph/Twitter (`summary_large_image`, 1200×630 per-page images), `rel=me` identity links, JSON-LD (`ProfilePage`+`Person` with `sameAs`, `WebSite`+`SearchAction`, `ItemList`, `Blog`/`BlogPosting`, session `Event`s), `llms.txt`, `robots.txt`, sitemap, agent-readable `/data/*.json` (incl. generated `search-index.json`, `sections.json`), works fully without JS.
+
+**OG images:** `tools/make-og.py` (dev-only, needs Pillow) renders home/section/post cards to `assets/og/<slug>.png.b64`; `build.py` (stdlib) decodes them to `dist/assets/og/<slug>.png`. Re-run it after adding a post — a post without its own card falls back to the `posts` card.
 
 **WebMCP:** declarative search form (`toolname`/`tooldescription`/`toolparamdescription`) on home + card sections; imperative tools in `assets/app.js` — `search_site`, `list_sections`, `get_sessions` — registered via `document.modelContext` with legacy `navigator.modelContext` fallback, feature-detected and silent where unsupported. Tools are read-only and fetch `/data/*.json`.
 

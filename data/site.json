@@ -11,13 +11,24 @@
     "agent-ready websites"
   ],
   "name": "Maxim Salnikov",
+  "relMe": [
+    "https://github.com/webmaxru",
+    "https://www.linkedin.com/in/webmax/",
+    "https://sessionize.com/maxim-salnikov/",
+    "https://x.com/webmaxru",
+    "https://dev.to/webmaxru",
+    "https://isainative.substack.com/"
+  ],
   "sameAs": [
     "https://github.com/webmaxru",
     "https://www.linkedin.com/in/webmax/",
     "https://sessionize.com/maxim-salnikov/",
     "https://www.linkedin.com/newsletters/agentic-engineering-in-action-6864516245006376960/",
     "https://www.npmjs.com/package/agentprose",
-    "https://salnikov.gumroad.com/l/tools-not-clicks"
+    "https://salnikov.gumroad.com/l/tools-not-clicks",
+    "https://x.com/webmaxru",
+    "https://dev.to/webmaxru",
+    "https://isainative.substack.com/"
   ],
   "title": "Maxim Salnikov — builds, maintains, writes, presents",
   "url": "https://salnikov.no"
