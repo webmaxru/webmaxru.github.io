@@ -542,9 +542,7 @@ def main():
     for b in ai_bots: robots += [f"User-agent: {b}", "Allow: /", ""]
     robots += [f"Sitemap: {base}/sitemap.xml", f"Agentmap: {base}/.well-known/ard.json", ""]
     (out / "robots.txt").write_text("\n".join(robots), encoding="utf-8")
-    (out / "ads.txt").write_text("# ads.txt for salnikov.no (https://salnikov.no/ads.txt)\n"
-        "# Google reads ads.txt from the root of the domain; this also covers subdomains\n"
-        "# such as nordlys.salnikov.no.\n"
+    (out / "ads.txt").write_text(
         "google.com, pub-6118980043742623, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     wk = out / ".well-known"; wk.mkdir(exist_ok=True)
     (wk / "security.txt").write_text(
