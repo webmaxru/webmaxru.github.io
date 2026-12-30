@@ -1,4 +1,1 @@
-# ads.txt for salnikov.no (https://salnikov.no/ads.txt)
-# Google reads ads.txt from the root of the domain; this also covers subdomains
-# such as nordlys.salnikov.no.
 google.com, pub-6118980043742623, DIRECT, f08c47fec0942fa0
