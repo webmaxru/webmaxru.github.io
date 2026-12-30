@@ -108,7 +108,7 @@ class Site:
             (p.parent / "index.md").write_text(text + "\n", encoding="utf-8")
         if rel.endswith("index.html"):
             self.pages.append(("/" + str(Path(rel).parent).replace(".", "").strip("/") + ("/" if str(Path(rel).parent) != "." else ""), lastmod))
-    def shell(self, *, path, title, desc, body, crumbs, status, jsonld, og_type="website"):
+    def shell(self, *, path, title, desc, body, crumbs, status, jsonld, og_type="website", extra_head=""):
         nav = "".join(f'<a href="/{s}/"{" aria-current=\"page\"" if path == f"/{s}/" else ""}>{s}/</a>'
                       for s, _, _ in SECTIONS)
         crumb = " / ".join(f'<a href="{u}">{esc(t)}</a>' if u else esc(t) for t, u in crumbs)
@@ -138,7 +138,7 @@ class Site:
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="/assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M4 14a8 8 0 0 1 8-8h26l10 12h40a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z' fill='%23ffcf4d' stroke='%2317202b' stroke-width='5'/%3E%3C/svg%3E">
+{extra_head}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M4 14a8 8 0 0 1 8-8h26l10 12h40a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z' fill='%23ffcf4d' stroke='%2317202b' stroke-width='5'/%3E%3C/svg%3E">
 {ld}
 </head>
 <body>
@@ -187,12 +187,18 @@ def folder_svg(color):
             f'<path d="M4 16a8 8 0 0 1 8-8h24l10 12h42a8 8 0 0 1 8 8v38a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z" fill="{color}" stroke="#17202b" stroke-width="3.5"/>'
             f'<path d="M4 30h92" stroke="#17202b" stroke-width="3.5" opacity=".35"/></svg>')
 
+ISBN_FORMATS = [("epub", "EPUB"), ("pdf", "PDF"), ("softcover", "Softcover"), ("hardcover", "Hardcover")]
+
+def isbn_text(c):
+    return " · ".join(f"{label} ISBN {c['isbn'][k]}" for k, label in ISBN_FORMATS if c.get("isbn", {}).get(k))
+
 def card_html(c):
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in c.get("tags", []))
     src = f'<a href="{esc(c["source"])}" rel="noopener">source ↗</a>' if c.get("source") and c["source"] != c["url"] else ""
+    isbn = f'<p class="isbn">{esc(isbn_text(c))}</p>' if c.get("isbn") else ""
     return f"""<li class="card" data-card>
 <h3><a href="{esc(c['url'])}" rel="noopener">{esc(c['name'])}</a></h3>
-<p>{esc(c['description'])}</p>
+<p>{esc(c['description'])}</p>{isbn}
 <div class="meta"><span class="status">{esc(c.get('status',''))}</span>{tags}</div>
 <div class="links"><a href="{esc(c['url'])}" rel="noopener">open ↗</a>{src}</div>
 </li>"""
@@ -201,6 +207,27 @@ def itemlist_ld(site, name, cards):
     return {"@context": "https://schema.org", "@type": "ItemList", "name": name,
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c["name"], "url": c["url"]}
                                 for i, c in enumerate(cards)]}
+
+def books_ld(site, cards):
+    # Book + one BookEdition per format, each carrying its own ISBN.
+    fmt = {"epub": "https://schema.org/EBook", "pdf": "https://schema.org/EBook",
+           "softcover": "https://schema.org/Paperback", "hardcover": "https://schema.org/Hardcover"}
+    books = []
+    for c in cards:
+        book = {"@type": "Book", "name": c["name"], "url": c["url"],
+                "description": c["description"],
+                "author": {"@type": "Person", "name": site.cfg["name"], "url": site.base + "/"},
+                "publisher": {"@type": "Organization", "name": "Future Skills by Maxim Salnikov"}}
+        if c.get("isbn"):
+            book["isbn"] = c["isbn"]["epub"]
+            book["workExample"] = [
+                {"@type": "BookEdition", "name": f"{c['name']} ({label})",
+                 "isbn": c["isbn"][k], "bookFormat": fmt[k], "url": c["url"]}
+                for k, label in ISBN_FORMATS if c["isbn"].get(k)]
+        books.append(book)
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": "Books by Maxim Salnikov",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": b}
+                                for i, b in enumerate(books)]}
 
 def search_form(action="/"):
     # Declarative WebMCP: a real form humans can submit; agents that support
@@ -269,8 +296,10 @@ def main():
     index = []
     for s, _, _ in SECTIONS:
         for c in projects.get(s, []):
-            index.append({"title": c["name"], "description": c["description"],
-                          "url": c["url"], "section": s, "tags": c.get("tags", [])})
+            item = {"title": c["name"], "description": c["description"],
+                    "url": c["url"], "section": s, "tags": c.get("tags", [])}
+            if c.get("isbn"): item["isbn"] = c["isbn"]
+            index.append(item)
     for p in posts:
         index.append({"title": p["title"], "description": p["description"],
                       "url": f"{base}/posts/{p['slug']}/", "section": "posts", "tags": p["tags"]})
@@ -305,10 +334,14 @@ def main():
         body = f"""<p class="kicker">~/{s}</p><h1>{s}/</h1><p class="lede">{esc(long)}</p>
 {search_form(f'/{s}/')}<p data-filter-count aria-live="polite">{len(cards)} items</p>
 <ul class="cards">{''.join(card_html(c) for c in cards)}</ul>{extra}"""
+        extra_head = "".join(
+            f'<meta name="citation_isbn" content="{c["isbn"][k]}">\n'
+            for c in cards for k, _ in ISBN_FORMATS if c.get("isbn", {}).get(k)) if s == "writes" else ""
         site.write(f"{s}/index.html", site.shell(
             path=f"/{s}/", title=f"{s}/ — Maxim Salnikov", desc=long, body=body,
-            crumbs=[(s, None)], status=f"{len(cards)} items in {s}/",
-            jsonld=[itemlist_ld(site, f"Maxim Salnikov — {s}", cards)]), today)
+            crumbs=[(s, None)], status=f"{len(cards)} items in {s}/", extra_head=extra_head,
+            jsonld=[books_ld(site, cards) if s == "writes"
+                    else itemlist_ld(site, f"Maxim Salnikov — {s}", cards)]), today)
 
     # presents — 95 Sessionize session titles + 7 past events (no invented dates/coords)
     sess = sessions["sessions"]; events = sessions.get("events", [])
@@ -481,7 +514,8 @@ def main():
     for s, _, _ in SECTIONS:
         if projects.get(s):
             llms += ["", f"## {s}", ""] + [
-                f"- [{c['name']}]({c['url']}): {c['description']}" for c in projects[s]]
+                f"- [{c['name']}]({c['url']}): {c['description']}"
+                + (f" {isbn_text(c)}." if c.get("isbn") else "") for c in projects[s]]
     llms += ["", "## Posts", ""] + [
         f"- [{p['title']}]({base}/posts/{p['slug']}/): {p['description']}" for p in posts]
     llms += ["", "## Machine-readable data", "",

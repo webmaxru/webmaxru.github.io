@@ -55,3 +55,4 @@ footer.site{max-width:1080px;margin:0 auto;padding:0 1rem 2.5rem;color:var(--mut
 .timeline{list-style:none;padding:0}.timeline li{border-left:4px solid var(--yellow);padding:.2rem 0 .8rem 1rem;margin-bottom:.6rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (max-width:640px){.window-body{padding:1.1rem}.menubar .clock{display:none}}
+.card .isbn{font-size:.82rem;color:#5b6b7c;overflow-wrap:anywhere}

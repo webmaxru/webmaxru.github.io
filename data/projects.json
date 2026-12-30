@@ -241,38 +241,56 @@
   ],
   "writes": [
     {
-      "description": "The WebMCP book: your website as a set of tools agents call, not pages they click through. Third edition, specified-API-first. Free to read online; PDF/EPUB and extras on Gumroad.",
       "name": "Tools, Not Clicks — WebMCP",
+      "url": "https://webmcp.salnikov.no",
       "source": "https://salnikov.gumroad.com/l/tools-not-clicks",
-      "status": "published",
+      "description": "The WebMCP book: your website as a set of tools agents call, not pages they click through. Third edition, specified-API-first. Free to read online; PDF/EPUB and extras on Gumroad.",
+      "isbn": {
+        "epub": "978-82-94368-00-6",
+        "pdf": "978-82-94368-01-3",
+        "softcover": "978-82-94368-03-7",
+        "hardcover": "978-82-94368-02-0"
+      },
       "tags": [
         "book",
         "webmcp",
         "paid-pdf-epub"
       ],
-      "url": "https://webmcp.salnikov.no"
+      "status": "published"
     },
     {
-      "description": "Agent Package Manager (APM): reproducible AI agent environments — dependencies, lockfiles and policy for agent skills, prompts and MCP servers. Free HTML, PDF and EPUB, edition 1.3.",
       "name": "The Missing Package Manager — APM",
-      "status": "published",
+      "url": "https://apm.salnikov.no",
+      "description": "Agent Package Manager (APM): reproducible AI agent environments — dependencies, lockfiles and policy for agent skills, prompts and MCP servers. Free HTML, PDF and EPUB, edition 1.3.",
+      "isbn": {
+        "epub": "978-82-94368-04-4",
+        "pdf": "978-82-94368-05-1",
+        "softcover": "978-82-94368-06-8",
+        "hardcover": "978-82-94368-07-5"
+      },
       "tags": [
         "book",
         "apm",
         "free"
       ],
-      "url": "https://apm.salnikov.no"
+      "status": "published"
     },
     {
-      "description": "Agentic workflows in GitHub: safe, reviewable automation where agents do the work and humans keep the merge button. Free HTML, PDF and EPUB, edition 1.3.",
       "name": "GitHub Agentic Workflows",
-      "status": "published",
+      "url": "https://aw.salnikov.no",
+      "description": "Agentic workflows in GitHub: safe, reviewable automation where agents do the work and humans keep the merge button. Free HTML, PDF and EPUB, edition 1.3.",
+      "isbn": {
+        "epub": "978-82-94368-08-2",
+        "pdf": "978-82-94368-09-9",
+        "softcover": "978-82-94368-10-5",
+        "hardcover": "978-82-94368-11-2"
+      },
       "tags": [
         "book",
         "github",
         "free"
       ],
-      "url": "https://aw.salnikov.no"
+      "status": "published"
     }
   ]
 }
