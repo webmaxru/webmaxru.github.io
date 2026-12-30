@@ -1,0 +1,24 @@
+{
+  "description": "Maxim Salnikov builds agent-ready websites, maintains open-source agent skills and tools, writes books on AI agents and the web, and presents on WebMCP and AI-native development.",
+  "email": "salnikov@gmail.com",
+  "jobTitle": "Senior Solution Engineer, AI-native developer tools",
+  "knowsAbout": [
+    "WebMCP",
+    "AI agents",
+    "Agent Package Manager",
+    "GitHub Agentic Workflows",
+    "AI-native development",
+    "agent-ready websites"
+  ],
+  "name": "Maxim Salnikov",
+  "sameAs": [
+    "https://github.com/webmaxru",
+    "https://www.linkedin.com/in/webmax/",
+    "https://sessionize.com/maxim-salnikov/",
+    "https://www.linkedin.com/newsletters/agentic-engineering-in-action-6864516245006376960/",
+    "https://www.npmjs.com/package/agentprose",
+    "https://salnikov.gumroad.com/l/tools-not-clicks"
+  ],
+  "title": "Maxim Salnikov — builds, maintains, writes, presents",
+  "url": "https://salnikov.no"
+}

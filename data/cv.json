@@ -1,0 +1,123 @@
+{
+  "_note": "CV from public research 2026-12-30 (officehours.com/maxim-salnikov mirroring LinkedIn; LinkedIn public fetch redacts experience). TITLE VARIANTS TO CONFIRM: LinkedIn/OfficeHours 'Senior Solution Engineer - AI-Native Developer Tools' (Jul 2025-); Sessionize 'Agentic AI Solution Engineer at Microsoft, Tech Communities Lead, Keynote Speaker'; site jobTitle 'Senior Solution Engineer, AI-native developer tools'. Individual dates for Microsoft roles 2019-2025 and titles at BBL Datakompetanse/Webmercs/Komprel were not public — not invented.",
+  "headline": "Senior Solution Engineer — AI-Native Developer Tools at Microsoft; author and speaker on AI agents and the web. Oslo, Norway.",
+  "roles": [
+    {
+      "title": "Senior Solution Engineer - AI-Native Developer Tools",
+      "org": "Microsoft",
+      "start": "2025-07",
+      "end": "present",
+      "summary": "AI-native developer tools and platforms.",
+      "highlights": []
+    },
+    {
+      "title": "Developer Engagement Lead → Senior Developer Engagement Lead → Senior Azure GTM Manager → Developer Productivity Business Lead WE → Digital and App Innovation Business Lead WE",
+      "org": "Microsoft",
+      "start": "2019",
+      "end": "2025",
+      "summary": "Earlier Microsoft roles (sequence as publicly listed; individual dates not public).",
+      "highlights": []
+    },
+    {
+      "title": "Technical Lead",
+      "org": "ForgeRock",
+      "start": "2015",
+      "end": "2019",
+      "summary": "",
+      "highlights": []
+    },
+    {
+      "title": "",
+      "org": "BBL Datakompetanse",
+      "start": "2014",
+      "end": "2015",
+      "summary": "",
+      "highlights": []
+    },
+    {
+      "title": "",
+      "org": "Webmercs",
+      "start": "2001",
+      "end": "2014",
+      "summary": "Three roles.",
+      "highlights": []
+    },
+    {
+      "title": "",
+      "org": "Komprel",
+      "start": "2000",
+      "end": "2001",
+      "summary": "",
+      "highlights": []
+    }
+  ],
+  "education": [
+    {
+      "title": "Master's, Software of computing technique and automated systems",
+      "org": "Volga State University of Telecommunications and Informatics",
+      "start": "1997",
+      "end": "2002",
+      "summary": "",
+      "highlights": []
+    },
+    {
+      "title": "Master's, Economics and Management in Company",
+      "org": "Volga Institute of Business",
+      "start": "2002",
+      "end": "2005",
+      "summary": "",
+      "highlights": []
+    }
+  ],
+  "community": [
+    "DND board (2025–; earlier 2015–2021)",
+    "W3C Working/Community Group member (2023–)",
+    "Prompt Engineering Conference founder (2023–)",
+    "ngVikings (2017–)",
+    "Mobile Era (2016–)",
+    "Green Software Foundation (2022–)",
+    "Google Developer Expert (2015–)",
+    "Microsoft MVP alumnus (2018)",
+    "Framsia / Mobile Meetup Oslo / Angular Oslo organizer"
+  ],
+  "skills": [
+    "WebMCP",
+    "AI agents",
+    "Agent Package Manager",
+    "GitHub Agentic Workflows",
+    "AI-native development",
+    "TypeScript",
+    "Progressive Web Apps",
+    "Azure"
+  ],
+  "languages": [
+    "English",
+    "Russian"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/webmaxru"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/webmax/"
+    },
+    {
+      "label": "Sessionize",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "label": "Newsletter: Agentic Engineering in Action",
+      "url": "https://www.linkedin.com/newsletters/agentic-engineering-in-action-6864516245006376960/"
+    },
+    {
+      "label": "Books",
+      "url": "https://salnikov.no/writes/"
+    },
+    {
+      "label": "Talks",
+      "url": "https://salnikov.no/presents/"
+    }
+  ]
+}

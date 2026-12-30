@@ -1,0 +1,278 @@
+{
+  "_note": "Real data integrated 2026-12-30 from current salnikov.no projects.json + research. nordlys/qravn use brief domains nordlys.salnikov.no/qravn.salnikov.no; current site links nordlys.isainative.dev/qravn.isainative.dev — discrepancy flagged for Maxim (DNS/canonical to confirm). Launchpane preserved from current Applications.",
+  "builds": [
+    {
+      "description": "Free Norwegian children's-birthday calculator: how much food you need, plus an age-aware shopping list for guests, drinks, tableware and decorations. Agent-ready, with WebMCP tools.",
+      "name": "kakeklar.no",
+      "status": "live",
+      "tags": [
+        "product",
+        "norway",
+        "webmcp"
+      ],
+      "url": "https://kakeklar.no",
+      "source": "https://github.com/webmaxru/barnebursdag-planlegger"
+    },
+    {
+      "description": "Find out whether the northern lights are worth chasing tonight in Norway.",
+      "name": "nordlys.salnikov.no",
+      "status": "live",
+      "tags": [
+        "product",
+        "norway"
+      ],
+      "url": "https://nordlys.salnikov.no",
+      "source": "https://github.com/webmaxru/nordlys-i-natt",
+      "_domain_note": "Brief domain nordlys.salnikov.no; current site live URL is https://nordlys.isainative.dev — confirm canonical/DNS before launch."
+    },
+    {
+      "description": "Read a QR link before your camera app opens it, with offline-first checks in Norwegian and English.",
+      "name": "qravn.salnikov.no",
+      "status": "live",
+      "tags": [
+        "tool",
+        "qr"
+      ],
+      "url": "https://qravn.salnikov.no",
+      "source": "https://github.com/webmaxru/qravn",
+      "_domain_note": "Brief domain qravn.salnikov.no; current site live URL is https://qravn.isainative.dev — confirm canonical/DNS before launch."
+    },
+    {
+      "description": "Is AI-Native: scan a site for agent-readiness, get a score out of 100 by layer, and join the AI-Native League leaderboard.",
+      "name": "isainative.dev",
+      "status": "live",
+      "tags": [
+        "scanner",
+        "agent-readiness",
+        "league"
+      ],
+      "url": "https://isainative.dev",
+      "source": "https://github.com/webmaxru/is-ai-native"
+    },
+    {
+      "description": "BPM Counter: a free, real-time BPM counter for DJs, producers, and techno sessions.",
+      "name": "bpmtech.no",
+      "status": "live",
+      "tags": [
+        "site"
+      ],
+      "url": "https://bpmtech.no",
+      "source": "https://github.com/webmaxru/bpm-counter"
+    },
+    {
+      "description": "Split a track into six stems in your browser on your GPU, with no upload.",
+      "name": "stemina.bpmtech.no",
+      "status": "live",
+      "tags": [
+        "site"
+      ],
+      "url": "https://stemina.bpmtech.no",
+      "source": "https://github.com/webmaxru/stemina"
+    },
+    {
+      "name": "Launchpane",
+      "url": "https://salnikov.no/projects/launchpane/",
+      "source": "https://github.com/webmaxru/Launchpane",
+      "description": "Inspect and manage macOS launch agents, daemons, and login items in one native workspace.",
+      "tags": [
+        "macos",
+        "native"
+      ],
+      "status": "live",
+      "_note": "Preserved from current site Applications; built into dist/projects/launchpane by the Pages workflow — keep that workflow step."
+    }
+  ],
+  "experiments": [
+    {
+      "name": "AI Engineering System",
+      "url": "https://webmaxru.github.io/ai-engineering-system/",
+      "source": "https://github.com/webmaxru/ai-engineering-system",
+      "description": "A reference architecture for governed AI engineering systems.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "WebMCP + Web AI",
+      "url": "https://webmaxru.github.io/webmcp-webai/",
+      "source": "https://github.com/webmaxru/webmcp-webai",
+      "description": "A fully local agentic experience built with WebMCP and the Prompt API.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "Sandcastle",
+      "url": "https://sandcastle.isainative.dev",
+      "source": "https://github.com/webmaxru/sandcastle",
+      "description": "Watch a team of Copilot agents plan, build, fix, and self-heal an app in a live sandbox.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "Copilot OpenTelemetry",
+      "url": "https://copilot-opentelemetry.isainative.dev/",
+      "source": "https://github.com/webmaxru/copilot-opentelemetry",
+      "description": "Visualize GitHub Copilot prompt-cache behavior from OpenTelemetry traces.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "ARD Catalog Explorer",
+      "url": "https://delightful-tree-0725d2503.7.azurestaticapps.net",
+      "source": "https://github.com/webmaxru/ard-catalog-explorer",
+      "description": "Explore and strictly validate Agentic Resource Discovery catalogs in the browser.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "FinOps Copilot — finops.isainative.dev",
+      "url": "https://finops.isainative.dev/",
+      "source": "https://github.com/webmaxru/finops-copilot",
+      "description": "Simulate monthly GitHub Copilot spend for enterprise seats and cost centers.",
+      "tags": [
+        "experiment",
+        "finops"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "Web IQ Demo — webiq.isainative.dev",
+      "url": "https://webiq.isainative.dev/",
+      "source": "https://github.com/webmaxru/webiq-demo",
+      "description": "An interactive developer sandbox for Microsoft Web IQ grounding APIs.",
+      "tags": [
+        "experiment",
+        "webiq"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "Maskinporten Tools — maskinporten.isainative.dev",
+      "url": "https://maskinporten.isainative.dev/",
+      "source": "https://github.com/webmaxru/maskinporten",
+      "description": "A TypeScript client, credential-free mock, and scope wizard for Norway's Maskinporten.",
+      "tags": [
+        "experiment",
+        "maskinporten"
+      ],
+      "status": "experiment"
+    }
+  ],
+  "maintains": [
+    {
+      "description": "Skill set in the AI-Native Dev plugin marketplace: Agent Package Manager, Agent Skill Deploy, ARD Registry Builder and GitHub Agentic Workflows.",
+      "name": "ai-native-dev-skills",
+      "source": "https://github.com/webmaxru/ai-native-dev",
+      "status": "maintained",
+      "tags": [
+        "agent-skills",
+        "marketplace",
+        "apm"
+      ],
+      "url": "https://github.com/webmaxru/ai-native-dev"
+    },
+    {
+      "description": "Skill set for the web platform's AI APIs: Prompt API, Language Detector, Translator, Writing Assistance, Proofreader, WebMCP and WebNN.",
+      "name": "web-ai-skills",
+      "source": "https://github.com/webmaxru/web-ai-agent-skills",
+      "status": "maintained",
+      "tags": [
+        "agent-skills",
+        "web-ai",
+        "webmcp"
+      ],
+      "url": "https://github.com/webmaxru/web-ai-agent-skills"
+    },
+    {
+      "description": "Enonic CMS agent skills collection, distributed through the AI-Native Dev plugin marketplace.",
+      "name": "enonic-skills",
+      "source": "https://github.com/webmaxru/enonic-agent-skills",
+      "status": "maintained",
+      "tags": [
+        "agent-skills",
+        "enonic",
+        "cms"
+      ],
+      "url": "https://github.com/webmaxru/enonic-agent-skills"
+    },
+    {
+      "description": "A curated list of Microsoft Agent Framework resources (168 stars at 2026-12-30 research).",
+      "name": "awesome-microsoft-agent-framework",
+      "source": "https://github.com/webmaxru/awesome-microsoft-agent-framework",
+      "status": "maintained",
+      "tags": [
+        "awesome-list",
+        "microsoft",
+        "agents"
+      ],
+      "url": "https://github.com/webmaxru/awesome-microsoft-agent-framework"
+    },
+    {
+      "description": "TypeScript library for client-side offline asset libraries.",
+      "name": "offlibrary",
+      "source": "https://github.com/webmaxru/offlibrary",
+      "status": "maintained",
+      "tags": [
+        "open-source"
+      ],
+      "url": "https://github.com/webmaxru/offlibrary"
+    },
+    {
+      "description": "Make any blog or CMS readable by AI agents with one line of JavaScript: read-only WebMCP tools for articles, search, sections and citations. MIT.",
+      "name": "agentprose (npm)",
+      "source": "https://github.com/webmaxru/agentprose",
+      "status": "maintained",
+      "tags": [
+        "npm",
+        "webmcp",
+        "mit"
+      ],
+      "url": "https://www.npmjs.com/package/agentprose"
+    }
+  ],
+  "writes": [
+    {
+      "description": "The WebMCP book: your website as a set of tools agents call, not pages they click through. Third edition, specified-API-first. Free to read online; PDF/EPUB and extras on Gumroad.",
+      "name": "Tools, Not Clicks — WebMCP",
+      "source": "https://salnikov.gumroad.com/l/tools-not-clicks",
+      "status": "published",
+      "tags": [
+        "book",
+        "webmcp",
+        "paid-pdf-epub"
+      ],
+      "url": "https://webmcp.salnikov.no"
+    },
+    {
+      "description": "Agent Package Manager (APM): reproducible AI agent environments — dependencies, lockfiles and policy for agent skills, prompts and MCP servers. Free HTML, PDF and EPUB, edition 1.3.",
+      "name": "The Missing Package Manager — APM",
+      "status": "published",
+      "tags": [
+        "book",
+        "apm",
+        "free"
+      ],
+      "url": "https://apm.salnikov.no"
+    },
+    {
+      "description": "Agentic workflows in GitHub: safe, reviewable automation where agents do the work and humans keep the merge button. Free HTML, PDF and EPUB, edition 1.3.",
+      "name": "GitHub Agentic Workflows",
+      "status": "published",
+      "tags": [
+        "book",
+        "github",
+        "free"
+      ],
+      "url": "https://aw.salnikov.no"
+    }
+  ]
+}
