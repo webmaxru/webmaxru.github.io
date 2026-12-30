@@ -226,7 +226,7 @@ class Site:
         return {"@context": "https://schema.org", **person} if context else person
     def profile_ld(self, path, og_image):
         return {"@context": "https://schema.org", "@type": "ProfilePage",
-                "name": f"{self.cfg['name']} — salnikov.no", "url": self.base + path,
+                "name": self.cfg["name"], "url": self.base + path,
                 "image": self.og_url(og_image), "dateModified": date.today().isoformat(),
                 "mainEntity": self.person_ld(og_image, context=False)}
     def website_ld(self):
