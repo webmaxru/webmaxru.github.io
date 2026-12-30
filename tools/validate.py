@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate dist/: internal links resolve, JSON-LD parses, data JSON parses,
 sitemap URLs exist on disk, RSS parses, required agent files present."""
-import json, re, sys
+import json, re, struct, sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -22,8 +22,21 @@ for page in pages:
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         try: json.loads(block)
         except json.JSONDecodeError as e: errors.append(f"{page.relative_to(DIST)}: JSON-LD {e}")
-    for needle in ('rel="canonical"', 'property="og:title"', 'name="twitter:card"', '<main'):
+    for needle in ('rel="canonical"', 'property="og:title"', '<main',
+                   'property="og:image" content="https://salnikov.no/assets/og/',
+                   'property="og:image:width" content="1200"',
+                   'property="og:image:height" content="630"',
+                   'name="twitter:card" content="summary_large_image"',
+                   'name="twitter:image"', 'rel="me" href="https://x.com/webmaxru"'):
         if needle not in text: errors.append(f"{page.relative_to(DIST)}: missing {needle}")
+    for img in re.findall(r'property="og:image" content="https://salnikov\.no(/[^"]+)"', text):
+        target = DIST / img.lstrip("/")
+        if not target.is_file():
+            errors.append(f"{page.relative_to(DIST)}: og:image not on disk {img}")
+        else:
+            head = target.read_bytes()[:24]
+            if head[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II", head[16:24]) != (1200, 630):
+                errors.append(f"{page.relative_to(DIST)}: og:image not a 1200x630 PNG {img}")
 
 # Every Markdown twin starts with its H1 ("# <title>"), not the kicker line.
 # projects/ and agentprose/ are other builds copied in after validation.
@@ -40,7 +53,7 @@ for name in ("sitemap.xml", "feed.xml", "robots.txt", "llms.txt", "404.html",
              "data/search-index.json", "data/sections.json", "assets/style.css", "assets/app.js",
              "llms-full.txt", "ads.txt", "index.md", ".well-known/security.txt",
              ".well-known/ard.json", ".well-known/agent-skills/index.json", "privacy/index.html",
-             "terms/index.html"):
+             "terms/index.html", "assets/og/home.png"):
     if not (DIST / name).is_file(): errors.append(f"missing {name}")
 
 try:

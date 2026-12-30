@@ -6,7 +6,7 @@ Writes dist/  (deployable as-is to GitHub Pages / any static host)
 
 Usage: python3 build.py [--out dist] [--base https://salnikov.no]
 """
-import argparse, hashlib, html, json, re, shutil, sys
+import argparse, base64, hashlib, html, json, re, shutil, sys
 from datetime import date
 from email.utils import format_datetime
 from datetime import datetime, timezone
@@ -123,11 +123,29 @@ class Site:
             (p.parent / "index.md").write_text(text + "\n", encoding="utf-8")
         if rel.endswith("index.html"):
             self.pages.append(("/" + str(Path(rel).parent).replace(".", "").strip("/") + ("/" if str(Path(rel).parent) != "." else ""), lastmod))
-    def shell(self, *, path, title, desc, body, crumbs, status, jsonld, og_type="website", extra_head=""):
+    def og_url(self, slug):
+        # Per-page image if generated (tools/make-og.py), else the section/home card.
+        if not (ROOT / "assets" / "og" / f"{slug}.png.b64").is_file():
+            slug = "posts" if slug.startswith("post-") else "home"
+        return f"{self.base}/assets/og/{slug}.png"
+    def shell(self, *, path, title, desc, body, crumbs, status, jsonld, og_type="website",
+              extra_head="", og_image="home", article=None):
         nav = "".join(f'<a href="/{s}/"{" aria-current=\"page\"" if path == f"/{s}/" else ""}>{s}/</a>'
                       for s, _, _ in SECTIONS)
         crumb = " / ".join(f'<a href="{u}">{esc(t)}</a>' if u else esc(t) for t, u in crumbs)
         ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in jsonld)
+        og_img, og_alt = self.og_url(og_image), f"{title} — salnikov.no"
+        rel_me = "".join(f'<link rel="me" href="{esc(u)}">\n' for u in self.cfg.get("relMe", []))
+        profile_meta = ("""<meta property="profile:first_name" content="Maxim">
+<meta property="profile:last_name" content="Salnikov">
+<meta property="profile:username" content="webmaxru">
+""" if og_type == "profile" else "")
+        article_meta = ""
+        if article:
+            article_meta = (f'<meta property="article:author" content="{self.base}/">\n'
+                            f'<meta property="article:published_time" content="{article["date"]}T00:00:00+00:00">\n'
+                            + "".join(f'<meta property="article:tag" content="{esc(t)}">\n'
+                                      for t in article.get("tags", [])))
         return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -135,15 +153,28 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="author" content="Maxim Salnikov">
+<meta name="theme-color" content="#ffcf4d">
 <link rel="canonical" href="{self.url(path)}">
-<meta property="og:type" content="{og_type}">
+{rel_me}<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="salnikov.no">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{self.url(path)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:secure_url" content="{og_img}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(og_alt)}">
+{profile_meta}{article_meta}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@webmaxru">
+<meta name="twitter:creator" content="@webmaxru">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{og_img}">
+<meta name="twitter:image:alt" content="{esc(og_alt)}">
 <link rel="alternate" type="application/rss+xml" title="salnikov.no posts" href="/feed.xml">
 {f'<link rel="alternate" type="text/markdown" href="{path}index.md">' if path.endswith("/") else ""}
 <link rel="privacy-policy" href="/privacy/">
@@ -174,7 +205,10 @@ class Site:
 </div>
 <footer class="site">
 <span>© {date.today().year} Maxim Salnikov</span>
-<a href="https://github.com/webmaxru">GitHub</a>
+<a href="https://github.com/webmaxru" rel="me">GitHub</a>
+<a href="https://x.com/webmaxru" rel="me">X</a>
+<a href="https://dev.to/webmaxru" rel="me">dev.to</a>
+<a href="https://isainative.substack.com/" rel="me">Substack</a>
 <a href="mailto:{esc(self.cfg['email'])}">{esc(self.cfg['email'])}</a>
 <a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
 </footer>
@@ -182,11 +216,19 @@ class Site:
 </body>
 </html>
 """
-    def person_ld(self):
-        return {"@context": "https://schema.org", "@type": "Person", "name": self.cfg["name"],
-                "url": self.base + "/", "email": "mailto:" + self.cfg["email"],
-                "jobTitle": self.cfg["jobTitle"], "description": self.cfg["description"],
-                "sameAs": self.cfg["sameAs"], "knowsAbout": self.cfg["knowsAbout"]}
+    def person_ld(self, og_image="home", context=True):
+        person = {"@type": "Person", "name": self.cfg["name"], "alternateName": "webmaxru",
+                  "givenName": "Maxim", "familyName": "Salnikov",
+                  "url": self.base + "/", "email": "mailto:" + self.cfg["email"],
+                  "image": self.og_url(og_image),
+                  "jobTitle": self.cfg["jobTitle"], "description": self.cfg["description"],
+                  "sameAs": self.cfg["sameAs"], "knowsAbout": self.cfg["knowsAbout"]}
+        return {"@context": "https://schema.org", **person} if context else person
+    def profile_ld(self, path, og_image):
+        return {"@context": "https://schema.org", "@type": "ProfilePage",
+                "name": f"{self.cfg['name']} — salnikov.no", "url": self.base + path,
+                "image": self.og_url(og_image), "dateModified": date.today().isoformat(),
+                "mainEntity": self.person_ld(og_image, context=False)}
     def website_ld(self):
         return {"@context": "https://schema.org", "@type": "WebSite", "name": "salnikov.no",
                 "url": self.base + "/", "author": {"@type": "Person", "name": self.cfg["name"]},
@@ -301,7 +343,11 @@ def main():
                    key=lambda p: p["date"], reverse=True)
 
     # assets + agent-readable data (copied verbatim, plus generated indexes)
-    shutil.copytree(ROOT / "assets", out / "assets")
+    shutil.copytree(ROOT / "assets", out / "assets",
+                    ignore=shutil.ignore_patterns("og"))
+    og_out = out / "assets" / "og"; og_out.mkdir(parents=True)
+    for b64 in sorted((ROOT / "assets" / "og").glob("*.png.b64")):
+        (og_out / b64.name[:-4]).write_bytes(base64.b64decode(b64.read_text(encoding="ascii")))
     (out / "data").mkdir()
     for f in (ROOT / "data").glob("*.json"):
         shutil.copy(f, out / "data" / f.name)
@@ -339,7 +385,8 @@ def main():
 <p>Agents: read <a href="/llms.txt">llms.txt</a>, browse <a href="/data/search-index.json">/data/</a>, or call this site's WebMCP tools (<code>search_site</code>, <code>list_sections</code>, <code>get_sessions</code>).</p>"""
     site.write("index.html", site.shell(path="/", title=cfg["title"], desc=cfg["description"],
                body=body, crumbs=[("", "")], status=f"{len(SECTIONS)} folders · {len(index)} indexed items",
-               jsonld=[site.person_ld(), site.website_ld()]), today)
+               og_type="profile", og_image="home",
+               jsonld=[site.profile_ld("/", "home"), site.website_ld()]), today)
 
     # card sections
     for s, short, long in SECTIONS:
@@ -355,6 +402,7 @@ def main():
         site.write(f"{s}/index.html", site.shell(
             path=f"/{s}/", title=f"{s}/ — Maxim Salnikov", desc=long, body=body,
             crumbs=[(s, None)], status=f"{len(cards)} items in {s}/", extra_head=extra_head,
+            og_image=s,
             jsonld=[books_ld(site, cards) if s == "writes"
                     else itemlist_ld(site, f"Maxim Salnikov — {s}", cards)]), today)
 
@@ -377,6 +425,7 @@ def main():
         path="/presents/", title="presents/ — Maxim Salnikov",
         desc="Maxim Salnikov's talks: 95 Sessionize session titles, 7 past events, map and machine-readable data.",
         body=body, crumbs=[("presents", None)], status=f"{len(sess)} sessions · {len(events)} events",
+        og_image="presents",
         jsonld=[{"@context": "https://schema.org", "@type": "ItemList", "name": "Presentation sessions",
                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["title"],
                                       "url": x["url"]} for i, x in enumerate(sess)]},
@@ -397,7 +446,7 @@ def main():
     site.write("posts/index.html", site.shell(
         path="/posts/", title="posts/ — Maxim Salnikov",
         desc="Posts by Maxim Salnikov on agent-ready websites, WebMCP, APM and AI-native development.",
-        body=body, crumbs=[("posts", None)], status=f"{len(posts)} posts",
+        body=body, crumbs=[("posts", None)], status=f"{len(posts)} posts", og_image="posts",
         jsonld=[{"@context": "https://schema.org", "@type": "Blog", "name": "salnikov.no posts",
                  "url": base + "/posts/", "author": {"@type": "Person", "name": cfg["name"]},
                  "blogPost": [{"@type": "BlogPosting", "headline": p["title"],
@@ -413,11 +462,15 @@ def main():
             path=f"/posts/{p['slug']}/", title=f"{p['title']} — Maxim Salnikov",
             desc=p["description"] or p["title"], body=body,
             crumbs=[("posts", "/posts/"), (p["slug"], None)], status=f"posts/{p['slug']}",
-            og_type="article",
+            og_type="article", og_image=f"post-{p['slug']}",
+            article={"date": p["date"], "tags": p["tags"]},
             jsonld=[{"@context": "https://schema.org", "@type": "BlogPosting",
                      "headline": p["title"], "description": p["description"],
                      "datePublished": p["date"], "url": f"{base}/posts/{p['slug']}/",
-                     "author": {"@type": "Person", "name": cfg["name"], "url": base + "/"},
+                     "mainEntityOfPage": f"{base}/posts/{p['slug']}/",
+                     "image": site.og_url(f"post-{p['slug']}"),
+                     "author": {"@type": "Person", "name": cfg["name"], "url": base + "/",
+                                "alternateName": "webmaxru", "sameAs": cfg["sameAs"]},
                      "keywords": ", ".join(p["tags"])}]), p["date"])
 
     # works / CV
@@ -439,8 +492,8 @@ def main():
     site.write("works/index.html", site.shell(
         path="/works/", title="works/ — Maxim Salnikov CV",
         desc="Maxim Salnikov's CV: experience, education, skills and links.",
-        body=body, crumbs=[("works", None)], status="CV",
-        jsonld=[site.person_ld()]), today)
+        body=body, crumbs=[("works", None)], status="CV", og_type="profile", og_image="works",
+        jsonld=[site.profile_ld("/works/", "works")]), today)
 
     site.write("privacy/index.html", site.shell(
         path="/privacy/", title="privacy/ — salnikov.no",
