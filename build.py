@@ -132,6 +132,9 @@ class Site:
 <link rel="alternate" type="application/rss+xml" title="salnikov.no posts" href="/feed.xml">
 {f'<link rel="alternate" type="text/markdown" href="{path}index.md">' if path.endswith("/") else ""}
 <link rel="privacy-policy" href="/privacy/">
+<link rel="terms-of-service" href="/terms/">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="/assets/style.css">
@@ -158,7 +161,7 @@ class Site:
 <span>© {date.today().year} Maxim Salnikov</span>
 <a href="https://github.com/webmaxru">GitHub</a>
 <a href="mailto:{esc(self.cfg['email'])}">{esc(self.cfg['email'])}</a>
-<a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a><a href="/privacy/">Privacy</a>
+<a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
 </footer>
 <script src="/assets/app.js" defer></script>
 </body>
@@ -172,8 +175,12 @@ class Site:
     def website_ld(self):
         return {"@context": "https://schema.org", "@type": "WebSite", "name": "salnikov.no",
                 "url": self.base + "/", "author": {"@type": "Person", "name": self.cfg["name"]},
-                "potentialAction": {"@type": "SearchAction", "target": self.base + "/?q={query}",
-                                    "query-input": "required name=query"}}
+                # schema.org SearchAction: `query` is the defined property
+                # (Google's old `query-input` is not in the schema.org vocabulary).
+                "potentialAction": {"@type": "SearchAction",
+                                    "target": {"@type": "EntryPoint",
+                                               "urlTemplate": self.base + "/?query={query}"},
+                                    "query": "required name=query"}}
 
 def folder_svg(color):
     return (f'<svg viewBox="0 0 100 80" role="img" aria-hidden="true">'
@@ -396,6 +403,16 @@ def main():
 <p>Contact: <a href="mailto:{esc(cfg['email'])}">{esc(cfg['email'])}</a>. Security contact: <a href="/.well-known/security.txt">security.txt</a>.</p>""",
         crumbs=[("privacy", None)], status="privacy", jsonld=[]), today)
 
+    site.write("terms/index.html", site.shell(
+        path="/terms/", title="terms/ — salnikov.no",
+        desc="Terms for salnikov.no: a personal static site, content as-is, external services under their own terms.",
+        body=f"""<p class="kicker">~/terms</p><h1>terms/</h1>
+<p class="lede">salnikov.no is Maxim Salnikov's personal site. Content here is provided as-is, for information; it is not professional advice, and it may change or disappear without notice.</p>
+<p>Books, tools and services linked from here are governed by their own terms — for example, purchases run through Gumroad under Gumroad's terms, and open-source projects under the licence in each repository. Nothing on this site grants a licence to its content beyond what a linked repository or book page states.</p>
+<p>Agents are welcome: see <a href="/llms.txt">llms.txt</a> and <a href="/robots.txt">robots.txt</a> for the machine-readable map and crawler policy. Privacy is covered in <a href="/privacy/">privacy/</a>.</p>
+<p>Contact: <a href="mailto:{esc(cfg['email'])}">{esc(cfg['email'])}</a>.</p>""",
+        crumbs=[("terms", None)], status="terms", jsonld=[]), today)
+
     # 404, RSS, sitemap, robots, llms.txt
     site.write("404.html", site.shell(path="/404.html", title="404 — salnikov.no",
                desc="That file is not in this folder.", crumbs=[("404", None)], status="not found",
@@ -472,6 +489,8 @@ def main():
              f"- [projects.json]({base}/data/projects.json): builds/maintains/writes/experiments",
              f"- [sessions.json]({base}/data/sessions.json): presentation sessions",
              f"- [cv.json]({base}/data/cv.json): CV", f"- [sections.json]({base}/data/sections.json)",
+             f"- [privacy]({base}/privacy/): no cookies, no tracking in this build",
+             f"- [terms]({base}/terms/): personal site, content as-is",
              "", "WebMCP tools on this site: search_site, list_sections, get_sessions.", ""]
     (out / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
     full = llms + ["", "## Session repertoire", ""] + [f"- {x['title']}" for x in sessions["sessions"]]
