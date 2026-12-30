@@ -32,7 +32,8 @@ for f in (DIST / "data").glob("*.json"):
 for name in ("sitemap.xml", "feed.xml", "robots.txt", "llms.txt", "404.html",
              "data/search-index.json", "data/sections.json", "assets/style.css", "assets/app.js",
              "llms-full.txt", "ads.txt", "index.md", ".well-known/security.txt",
-             ".well-known/ard.json", ".well-known/agent-skills/index.json", "privacy/index.html"):
+             ".well-known/ard.json", ".well-known/agent-skills/index.json", "privacy/index.html",
+             "terms/index.html"):
     if not (DIST / name).is_file(): errors.append(f"missing {name}")
 
 try:

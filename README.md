@@ -77,7 +77,7 @@ Then repo Settings → Pages → Source: **GitHub Actions**, Custom domain: `sal
 
 ⚠️ **Before launch / merge:**
 - **`/agentprose/` path:** agentprose docs live at salnikov.no/agentprose/ today — this build does **not** emit that path. Do not deploy until it is preserved (carry the docs into `dist/agentprose/` in the workflow, or redirect). Same care for old URLs generally.
-- **Launchpane:** preserved as a /builds/ card linking to `/projects/launchpane/`; the Pages workflow must keep building webmaxru/Launchpane into `dist/projects/launchpane`.
+- **Launchpane:** /builds/ card links `https://launchpane.salnikov.no` (source `webmaxru/Launchpane`).
 - **nordlys/qravn domains:** cards use the brief domains `nordlys.salnikov.no` / `qravn.salnikov.no`; the previous site linked `nordlys.isainative.dev` / `qravn.isainative.dev`. Confirm canonical + DNS (ads.txt already anticipates nordlys.salnikov.no).
 - **CV title variants** are flagged in `data/cv.json` `_note` (LinkedIn vs Sessionize vs site jobTitle) — Maxim to pick one wording.
 - **Posts:** 14 LinkedIn newsletter editions are index pages linking to the originals (12 from the agentprose demo mirror + 2026-10-28 + 2026-12-28); full text stays on LinkedIn until an export/mirror source is chosen.

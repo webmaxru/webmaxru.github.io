@@ -71,7 +71,7 @@
     },
     {
       "name": "Launchpane",
-      "url": "https://salnikov.no/projects/launchpane/",
+      "url": "https://launchpane.salnikov.no",
       "source": "https://github.com/webmaxru/Launchpane",
       "description": "Inspect and manage macOS launch agents, daemons, and login items in one native workspace.",
       "tags": [
@@ -79,7 +79,7 @@
         "native"
       ],
       "status": "live",
-      "_note": "Preserved from current site Applications; built into dist/projects/launchpane by the Pages workflow — keep that workflow step."
+      "_note": "Preserved from current site Applications; card links the launchpane.salnikov.no subdomain (source: webmaxru/Launchpane)."
     }
   ],
   "experiments": [
