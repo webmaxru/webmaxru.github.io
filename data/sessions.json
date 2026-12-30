@@ -1,0 +1,651 @@
+{
+  "_note": "Real Sessionize repertoire (95 session titles) + 7 past events, fetched 2026-12-30 from https://sessionize.com/maxim-salnikov/. No session-event mapping, exact dates or planned events are published there, so none are invented: sessions carry titles only; events carry month/year and, where the city is known, city coordinates for the map.",
+  "source": "https://sessionize.com/maxim-salnikov/",
+  "headline": "Agentic AI Solution Engineer at Microsoft, Tech Communities Lead, Keynote Speaker",
+  "location": "Oslo, Norway",
+  "sessions": [
+    {
+      "id": "sessionize-1",
+      "title": "From Traction to Production: Maturing your GenAIOps step by step",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-2",
+      "title": "Beyond Coding: How GitHub Copilot Transforms Planning, Delivery, and Governance",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-3",
+      "title": "Getting Started with PWAs - Workshop",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-4",
+      "title": "Functions for your Azure Static Web App API: managed or own?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-5",
+      "title": "What I need to learn as a developer to be relevant in today's world ?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-6",
+      "title": "[Workshop] Making Scully-generated site offline-ready",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-7",
+      "title": "[Course]: Building and Using Production-Ready MCP Servers",
+      "type": "course",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-8",
+      "title": "[Course]: Building Software with Agentic SDLC (AI-Native Development in Practice)",
+      "type": "course",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-9",
+      "title": "AI Coding Agent Quality & Token Optimization",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-10",
+      "title": "Every Track Is a Sample Pack: Split It into Stems Right in Your Browser, Offline and Free",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-11",
+      "title": "Who Maintains the Maintainers? Automating the Lifecycle of Agent Skills",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-12",
+      "title": "From AI Agent to Code Modernization Factory",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-13",
+      "title": "Stop generating, start deciding",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-14",
+      "title": "Want exponential growth? Optimize for agents.",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-15",
+      "title": "The Phantom of the App: Background Services",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-16",
+      "title": "Фоновые сервисы в браузерах - есть ли жизнь после закрытия вкладки?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-17",
+      "title": "Azure cloud for the web frontend developers",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-18",
+      "title": "Keynote: The status of Angular",
+      "type": "keynote",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-19",
+      "title": "Облачные технологии: принципы, преимущества, начало работы",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-20",
+      "title": "[Workshop] Making a PWA from your web app using Workbox",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-21",
+      "title": "Автоматизируем сервис-воркер с Workbox 6",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-22",
+      "title": "Мне не о чем выступать...",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-23",
+      "title": "Один экран хорошо, а два лучше",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-24",
+      "title": "Automating a service worker with Workbox 6",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-25",
+      "title": "Functions for your Azure Static Web App API: managed or own? (duplicate entry)",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-26",
+      "title": "Native Web Apps: Are We There Yet?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-27",
+      "title": "Cloud technologies: what, where, and when to learn",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-28",
+      "title": "Нативные веб-приложения: готовность номер один!",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-29",
+      "title": "Angular: Что новенького?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-30",
+      "title": "Why your next CEO is coming from Developer Relations",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-31",
+      "title": "Gamifying learning for a technical audience",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-32",
+      "title": "Choosing a proper container for your web app in the cloud",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-33",
+      "title": "How Azure helps to build better business processes and customer experiences with AI",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-34",
+      "title": "Web Push Notifications done right",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-35",
+      "title": "Service Worker: taking the best from the past experience for the bright future of PWAs",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-36",
+      "title": "Progressive Angular Apps in the #YearOfPWA",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-37",
+      "title": "[Workshop] Let's make a web app progressive in a workday",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-38",
+      "title": "Keynote: Is a new cross-platform development era coming?",
+      "type": "keynote",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-39",
+      "title": "[Workshop] Progressive Web Apps using the Angular Service Worker",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-40",
+      "title": "Angular Material: Reward your app with high-quality UI in minutes",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-41",
+      "title": "Reactive State Management For Your Angular App",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-42",
+      "title": "Optimized Angular apps: smaller, faster, better",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-43",
+      "title": "Building an Angular PWA: Angular Service Worker or Workbox?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-44",
+      "title": "Сервис-воркеры: используем накопленные знания для светлого будущего PWA",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-45",
+      "title": "Практический мастер-класс по PWA: Давайте сделаем веб-приложение прогрессивным за один день!",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-46",
+      "title": "Прогрессивные веб-приложения: по-настоящему кросс-платформенный опыт",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-47",
+      "title": "Оптимизация приложений на Angular: легче, быстрее, удобнее",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-48",
+      "title": "Что лучше для Angular PWA: Angular Service Worker или Workbox?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-49",
+      "title": "Сервис-воркеры: используем накопленный опыт и смотрим в будущее",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-50",
+      "title": "Diving deep, deep offline without drowning - the web can do it!",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-51",
+      "title": "Sending the Angular app into deep, deep offline with Workbox",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-52",
+      "title": "[Workshop] Progressive Angular: Using the Web Platform Power to the Fullest",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-53",
+      "title": "[Workshop] PWA: Using the Web Platform Power to the Fullest",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-54",
+      "title": "Погружение в глубокий офлайн — веб способен на это!",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-55",
+      "title": "Advanced Angular PWA: tools & techniques to build a native-like app",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-56",
+      "title": "Taking your web app offline (in a good sense)",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-57",
+      "title": "Make your Azure DevOps pipeline talk to you loud and clear",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-58",
+      "title": "The Phantom of the Angular App: Background Services",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-59",
+      "title": "[Workshop] Progressive Angular App: From Motivation to Deploy",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-60",
+      "title": "ChatGPT and not only: how can you use the power of Generative AI at scale",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-61",
+      "title": "ChatGPT and not only: how to use the power of GPT-3 models at scale",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-62",
+      "title": "Using the power of OpenAI with your own data: what's possible and how to start?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-63",
+      "title": "Prompt Engineering - an Art, a Science, or your next Job Title?",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-64",
+      "title": "[Workshop] Building your very own chatbot using React and OpenAI",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-65",
+      "title": "Using the power of ChatGPT in Developer Relations",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-66",
+      "title": "Tab Driven Development: How GitHub Copilot changes the way we code",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-67",
+      "title": "If your code could speak, what would it tell you? Let GitHub Copilot Chat help you find out!",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-68",
+      "title": "Building Generative AI-infused apps: what's possible and how to start",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-69",
+      "title": "Navigating Copilot ecosystem as a developer",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-70",
+      "title": "AI-assisted development: how to build and ship with confidence",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-71",
+      "title": "Code Smarter, Not Harder: GitHub Copilot Coding Clinic",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-72",
+      "title": "[Workshop] Empowering Innovation with Azure AI Foundry: Technical Deep Dive",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-73",
+      "title": "From Traction to Production: Maturing your LLMOps step by step",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-74",
+      "title": "Privacy-first in-browser Generative AI using Angular: offline-ready, future-proof, standards-based",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-75",
+      "title": "Privacy-first in-browser Generative AI web apps: offline-ready, future-proof, standards-based",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-76",
+      "title": "Empowering Innovation with Azure AI Foundry: a practical guide",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-77",
+      "title": "Real-world coding with GitHub Copilot: tips & tricks",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-78",
+      "title": "Evaluation as an Essential Component of the Generative AI Lifecycle",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-79",
+      "title": "Critical Evaluation of AI Coding Assistants: Productivity Gains vs. Security Risks",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-80",
+      "title": "Securing the Generative AI Lifecycle: Evaluation as a Key Defense",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-81",
+      "title": "[2-days workshop] Building AI apps & agents with Azure AI Foundry: Technical Deep Dive",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-82",
+      "title": "[Workshop] Building AI apps & agents with Azure AI Foundry: Technical Deep Dive",
+      "type": "workshop",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-83",
+      "title": "An Agent Walks Into a Bar... and Meets Another Agent: Multi-Agent Systems in Action",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-84",
+      "title": "The Ultimate Guide to Browser-Based AI in Angular: Privacy-First, Offline-Ready, and Future-Proof",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-85",
+      "title": "The Ultimate Guide to Browser-Based AI: Privacy-First, Offline-Ready, and Fully Future-Proof",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-86",
+      "title": "Agentic Techniques in Retrieval-Augmented Generation with Azure AI Search",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-87",
+      "title": "Bringing AI Agents to Life: GenAIOps in the Real World",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-88",
+      "title": "Using MCP (Model Context Protocol) for building AI Agents: A Developer's Guide",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-89",
+      "title": "From Experiment to Enterprise: Scaling AI Coding Assistants Across Engineering Teams",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-90",
+      "title": "From prompts to platforms: governing AI-native development in the enterprise",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-91",
+      "title": "From Assistant to Actor: The New Security Risks of Coding Agents",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-92",
+      "title": "Your website just became an MCP server: a hands-on introduction to WebMCP",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-93",
+      "title": "No Server, No Problem: Building Agent-Friendly Forms with Declarative WebMCP",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-94",
+      "title": "Agents Meet the DOM: Securing and Scaling WebMCP Tools for Production Web Apps",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    },
+    {
+      "id": "sessionize-95",
+      "title": "AI tooling for software delivery roles: Practical GitHub Copilot for non‑developers",
+      "type": "talk",
+      "url": "https://sessionize.com/maxim-salnikov/"
+    }
+  ],
+  "events": [
+    {
+      "name": "AI Community Conference - AICO Dubai",
+      "when": "December 2025",
+      "month": "2025-12",
+      "where": null,
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "lat": 25.2048,
+      "lon": 55.2708
+    },
+    {
+      "name": "TDC 2025",
+      "when": "October 2025",
+      "month": "2025-10",
+      "where": "Trondheim, Norway",
+      "city": "Trondheim",
+      "country": "Norway",
+      "lat": 63.4305,
+      "lon": 10.3951
+    },
+    {
+      "name": "jsday 2025",
+      "when": "April 2025",
+      "month": "2025-04",
+      "where": "Bologna, Italy",
+      "city": "Bologna",
+      "country": "Italy",
+      "lat": 44.4949,
+      "lon": 11.3426
+    },
+    {
+      "name": "Global AI Bootcamp Oslo 2025",
+      "when": "April 2025",
+      "month": "2025-04",
+      "where": null,
+      "city": "Oslo",
+      "country": "Norway",
+      "lat": 59.9139,
+      "lon": 10.7522
+    },
+    {
+      "name": "AI DevWorld 2023",
+      "when": "October 2023",
+      "month": "2023-10",
+      "where": "Santa Clara, California, United States",
+      "city": "Santa Clara",
+      "country": "United States",
+      "lat": 37.3541,
+      "lon": -121.9552
+    },
+    {
+      "name": "CloudWorld 2022",
+      "when": "February 2022",
+      "month": "2022-02",
+      "where": "Oakland, California, United States",
+      "city": "Oakland",
+      "country": "United States",
+      "lat": 37.8044,
+      "lon": -122.2712
+    },
+    {
+      "name": "DDD 2021",
+      "when": "November 2021",
+      "month": "2021-11",
+      "where": "Reading, United Kingdom",
+      "city": "Reading",
+      "country": "United Kingdom",
+      "lat": 51.4543,
+      "lon": -0.9781
+    }
+  ],
+  "planned": []
+}

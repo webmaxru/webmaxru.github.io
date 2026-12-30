@@ -1,0 +1,55 @@
+{
+  "_note": "The 5 Experimental projects from current salnikov.no (2026-12-30), merged into data/projects.json experiments together with finops/webiq/maskinporten.",
+  "experiments": [
+    {
+      "name": "AI Engineering System",
+      "url": "https://webmaxru.github.io/ai-engineering-system/",
+      "source": "https://github.com/webmaxru/ai-engineering-system",
+      "description": "A reference architecture for governed AI engineering systems.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "WebMCP + Web AI",
+      "url": "https://webmaxru.github.io/webmcp-webai/",
+      "source": "https://github.com/webmaxru/webmcp-webai",
+      "description": "A fully local agentic experience built with WebMCP and the Prompt API.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "Sandcastle",
+      "url": "https://sandcastle.isainative.dev",
+      "source": "https://github.com/webmaxru/sandcastle",
+      "description": "Watch a team of Copilot agents plan, build, fix, and self-heal an app in a live sandbox.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "Copilot OpenTelemetry",
+      "url": "https://copilot-opentelemetry.isainative.dev/",
+      "source": "https://github.com/webmaxru/copilot-opentelemetry",
+      "description": "Visualize GitHub Copilot prompt-cache behavior from OpenTelemetry traces.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    },
+    {
+      "name": "ARD Catalog Explorer",
+      "url": "https://delightful-tree-0725d2503.7.azurestaticapps.net",
+      "source": "https://github.com/webmaxru/ard-catalog-explorer",
+      "description": "Explore and strictly validate Agentic Resource Discovery catalogs in the browser.",
+      "tags": [
+        "experiment"
+      ],
+      "status": "experiment"
+    }
+  ]
+}
