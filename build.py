@@ -100,11 +100,26 @@ class Site:
             text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", content, flags=re.S)
             m = re.search(r"<main[^>]*>(.*?)</main>", text, flags=re.S)
             text = m.group(1) if m else text
-            text = re.sub(r"</(p|li|h[1-6]|tr|div|section|article)>", "\n\n", text)
+            # Keep heading structure in the twin (# .. ######); stripping the
+            # tags alone left plain text with no heading at all.
+            def heading(mm):
+                inner = html.unescape(re.sub(r"<[^>]+>", " ", mm.group(2)))
+                return ("\n\n" + "#" * int(mm.group(1)) + " "
+                        + re.sub(r"\s+", " ", inner).strip() + "\n\n")
+            text = re.sub(r"<h([1-6])[^>]*>(.*?)</h\1>", heading, text, flags=re.S)
+            text = re.sub(r"</(p|li|tr|div|section|article)>", "\n\n", text)
             text = re.sub(r"<[^>]+>", " ", text)
             text = html.unescape(re.sub(r"[ \t]+", " ", text))
             text = "\n".join(l.strip() for l in text.splitlines())
             text = re.sub(r"\n{3,}", "\n\n", text).strip()
+            # The kicker line precedes <h1> in the HTML; a Markdown twin
+            # starts with its H1, so hoist that block to the top.
+            blocks = text.split("\n\n")
+            for i, block in enumerate(blocks):
+                if block.startswith("# "):
+                    if i: blocks.insert(0, blocks.pop(i))
+                    break
+            text = "\n\n".join(blocks)
             (p.parent / "index.md").write_text(text + "\n", encoding="utf-8")
         if rel.endswith("index.html"):
             self.pages.append(("/" + str(Path(rel).parent).replace(".", "").strip("/") + ("/" if str(Path(rel).parent) != "." else ""), lastmod))

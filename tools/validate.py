@@ -25,6 +25,13 @@ for page in pages:
     for needle in ('rel="canonical"', 'property="og:title"', 'name="twitter:card"', '<main'):
         if needle not in text: errors.append(f"{page.relative_to(DIST)}: missing {needle}")
 
+# Every Markdown twin starts with its H1 ("# <title>"), not the kicker line.
+# projects/ and agentprose/ are other builds copied in after validation.
+for twin in DIST.rglob("index.md"):
+    if twin.relative_to(DIST).parts[0] in ("projects", "agentprose"): continue
+    if not twin.read_text(encoding="utf-8").startswith("# "):
+        errors.append(f"{twin.relative_to(DIST)}: Markdown twin does not start with '# '")
+
 for f in (DIST / "data").glob("*.json"):
     try: json.loads(f.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e: errors.append(f"data/{f.name}: {e}")
