@@ -499,7 +499,7 @@ def main():
         path="/privacy/", title="privacy/ — salnikov.no",
         desc="Privacy on salnikov.no: a static site, no cookies, no tracking in this build.",
         body=f"""<p class="kicker">~/privacy</p><h1>privacy/</h1>
-<p class="lede">This is a static site. This build sets no cookies and runs no analytics or tracking scripts; the only JavaScript enhances search and registers read-only WebMCP tools.</p>
+<p class="lede">This is a static site. This build sets no cookies and runs no analytics or tracking scripts; the only JavaScript enhances search and registers read-only WebMCP tools. One exception by path: the agentprose documentation under /agentprose/ is a separate build and uses cookieless PostHog analytics in the AgentProse project (no cookies, no session recording).</p>
 <p>Hosting (GitHub Pages) may log requests under its own policy. Links to other sites (books, Gumroad, LinkedIn, project subdomains) are governed by those sites' policies.</p>
 <p>Contact: <a href="mailto:{esc(cfg['email'])}">{esc(cfg['email'])}</a>. Security contact: <a href="/.well-known/security.txt">security.txt</a>.</p>""",
         crumbs=[("privacy", None)], status="privacy", jsonld=[]), today)

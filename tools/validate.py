@@ -38,6 +38,25 @@ for page in pages:
             if head[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II", head[16:24]) != (1200, 630):
                 errors.append(f"{page.relative_to(DIST)}: og:image not a 1200x630 PNG {img}")
 
+# This build intentionally runs NO analytics (see privacy page). Guard against a
+# PostHog snippet/token/proxy host creeping into the root site: /agentprose/ is a
+# separate build (webmaxru/agentprose Pages project site) whose cookieless PostHog
+# must report to the AgentProse project, never to Is AI-Native or a salnikov project.
+# The word PostHog in privacy copy is fine; scripts, tokens and the proxy host are not.
+for page in pages:
+    rel = page.relative_to(DIST)
+    if rel.parts and rel.parts[0] in ("projects", "agentprose"): continue
+    text = page.read_text(encoding="utf-8")
+    for needle in ("posthog.init", "phc_", "yes.salnikov.no", "/static/array.js"):
+        if needle in text:
+            errors.append(f"{rel}: analytics marker {needle!r} in no-analytics build")
+app_js = DIST / "assets" / "app.js"
+if app_js.is_file():
+    text = app_js.read_text(encoding="utf-8")
+    for needle in ("posthog", "phc_", "yes.salnikov.no"):
+        if needle in text:
+            errors.append(f"assets/app.js: analytics marker {needle!r} in no-analytics build")
+
 # Every Markdown twin starts with its H1 ("# <title>"), not the kicker line.
 # projects/ and agentprose/ are other builds copied in after validation.
 for twin in DIST.rglob("index.md"):
