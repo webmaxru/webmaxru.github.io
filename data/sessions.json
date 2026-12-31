@@ -584,7 +584,7 @@
       "country": "United States",
       "lat": 25.7617,
       "lon": -80.1918,
-      "url": "https://moderne.ai/ai-software-factory",
+      "url": "https://moderne.ai/events/code-remix-2027?utm_source=sessionize&utm_medium=referral&utm_campaign=27_crs_save_date_lp",
       "upcoming": true
     },
     {
@@ -596,7 +596,7 @@
       "country": "Switzerland",
       "lat": 47.3769,
       "lon": 8.5417,
-      "url": "https://sessionize.com/agentic-engineering-days-zurich-2026/"
+      "url": "https://www.agenticdays.com"
     },
     {
       "name": "Techorama 2026 Netherlands",
@@ -607,7 +607,7 @@
       "country": "Netherlands",
       "lat": 52.0907,
       "lon": 5.1214,
-      "url": "https://sessionize.com/techorama-2026-netherlands/"
+      "url": "https://www.techorama.nl"
     },
     {
       "name": "Gthub Dev Days Oslo",
@@ -618,7 +618,7 @@
       "country": "Norway",
       "lat": 59.9139,
       "lon": 10.7522,
-      "url": "https://sessionize.com/gthub-dev-days-oslo/"
+      "url": "https://luma.com/iu5qejkp"
     },
     {
       "name": "next.app devCon",
@@ -629,7 +629,7 @@
       "country": "Germany",
       "lat": 52.52,
       "lon": 13.405,
-      "url": "https://sessionize.com/nextapp26"
+      "url": "https://nextappcon.com"
     },
     {
       "name": "DeveloperWeek 2026",
@@ -640,17 +640,13 @@
       "country": "United States",
       "lat": 37.3387,
       "lon": -121.8853,
-      "url": "https://sessionize.com/developerweek-2026"
+      "url": "https://www.developerweek.com/"
     },
     {
       "name": "AI Community Conference - AICO Dubai",
       "when": "December 2025",
       "month": "2025-12",
-      "where": "Dubai, United Arab Emirates",
-      "city": "Dubai",
-      "country": "United Arab Emirates",
-      "lat": 25.2048,
-      "lon": 55.2708
+      "where": ""
     },
     {
       "name": "DevFest Berlin 2025",
@@ -660,7 +656,8 @@
       "city": "Berlin",
       "country": "Germany",
       "lat": 52.52,
-      "lon": 13.405
+      "lon": 13.405,
+      "url": "https://www.devfest.berlin/"
     },
     {
       "name": "NIC Rebel Edition",
@@ -670,7 +667,8 @@
       "city": "Oslo",
       "country": "Norway",
       "lat": 59.9139,
-      "lon": 10.7522
+      "lon": 10.7522,
+      "url": "http://nicconf.com"
     },
     {
       "name": "TDC 2025",
@@ -682,6 +680,53 @@
       "lat": 63.4305,
       "lon": 10.3951,
       "url": "https://2025.trondheimdc.no"
+    },
+    {
+      "name": "The AI-Native Workplace Summit 2025",
+      "when": "September 2025",
+      "month": "2025-09",
+      "where": "",
+      "url": "https://ainativeworkplace.com/"
+    },
+    {
+      "name": "Azure Back to School 2025",
+      "when": "September 2025",
+      "month": "2025-09",
+      "where": "",
+      "url": "https://azurebacktoschool.com"
+    },
+    {
+      "name": "Sikkerhetsfestivalen 2025",
+      "when": "August 2025",
+      "month": "2025-08",
+      "where": "Lillehammer, Norway",
+      "city": "Lillehammer",
+      "country": "Norway",
+      "lat": 61.1153,
+      "lon": 10.4662,
+      "url": "https://sikkerhetsfestivalen.no/"
+    },
+    {
+      "name": "WeAreDevelopers World Congress 2025",
+      "when": "July 2025",
+      "month": "2025-07",
+      "where": "Berlin, Germany",
+      "city": "Berlin",
+      "country": "Germany",
+      "lat": 52.52,
+      "lon": 13.405,
+      "url": "https://worldcongress.dev"
+    },
+    {
+      "name": "DWX - Developer Week '25",
+      "when": "June 2025",
+      "month": "2025-06",
+      "where": "Mannheim, Germany",
+      "city": "Mannheim",
+      "country": "Germany",
+      "lat": 49.4875,
+      "lon": 8.466,
+      "url": "https://www.developer-week.de"
     },
     {
       "name": "jsday 2025",
@@ -698,11 +743,69 @@
       "name": "Global AI Bootcamp Oslo 2025",
       "when": "April 2025",
       "month": "2025-04",
+      "where": ""
+    },
+    {
+      "name": "Sikkerhetsfestivalen 2024",
+      "when": "August 2024",
+      "month": "2024-08",
+      "where": "Lillehammer, Norway",
+      "city": "Lillehammer",
+      "country": "Norway",
+      "lat": 61.1153,
+      "lon": 10.4662,
+      "url": "https://sikkerhetsfestivalen.no/"
+    },
+    {
+      "name": "WeAreDevelopers World Congress 2024",
+      "when": "July 2024",
+      "month": "2024-07",
+      "where": "Berlin, Germany",
+      "city": "Berlin",
+      "country": "Germany",
+      "lat": 52.52,
+      "lon": 13.405,
+      "url": "https://worldcongress.dev"
+    },
+    {
+      "name": "Global Generative AI Conference 2024",
+      "when": "January 2024",
+      "month": "2024-01",
+      "where": "",
+      "url": "http://www.KasamShaikh.com"
+    },
+    {
+      "name": "Prompt Engineering Bulgaria",
+      "when": "December 2023",
+      "month": "2023-12",
+      "where": "Sofia, Bulgaria",
+      "city": "Sofia",
+      "country": "Bulgaria",
+      "lat": 42.6977,
+      "lon": 23.3219,
+      "url": "https://prompt-engineering-bg.eventbrite.nl"
+    },
+    {
+      "name": "Build Stuff 2023 Lithuania",
+      "when": "November 2023",
+      "month": "2023-11",
+      "where": "Vilnius, Lithuania",
+      "city": "Vilnius",
+      "country": "Lithuania",
+      "lat": 54.6872,
+      "lon": 25.2797,
+      "url": "http://buildstuff.events"
+    },
+    {
+      "name": "NIC Cloud Connect 2023",
+      "when": "November 2023",
+      "month": "2023-11",
       "where": "Oslo, Norway",
       "city": "Oslo",
       "country": "Norway",
       "lat": 59.9139,
-      "lon": 10.7522
+      "lon": 10.7522,
+      "url": "https://www.nicconf.com"
     },
     {
       "name": "AI DevWorld 2023",
@@ -713,7 +816,133 @@
       "country": "United States",
       "lat": 37.3541,
       "lon": -121.9552,
-      "url": "https://aidevworld.com"
+      "url": "https://aidevworld.com/"
+    },
+    {
+      "name": "Beer.JS Summit 2023",
+      "when": "July 2023",
+      "month": "2023-07",
+      "where": "Sofia, Bulgaria",
+      "city": "Sofia",
+      "country": "Bulgaria",
+      "lat": 42.6977,
+      "lon": 23.3219,
+      "url": "https://beerjssummit.eventbrite.com"
+    },
+    {
+      "name": "Cloud Chat Monthly User group",
+      "when": "July 2023",
+      "month": "2023-07",
+      "where": "",
+      "url": "https://jakewalsh.co.uk/cloudchatmonthly"
+    },
+    {
+      "name": "Global Azure Bulgaria 2023",
+      "when": "May 2023",
+      "month": "2023-05",
+      "where": "",
+      "url": "https://globalazurebulgaria.eventbrite.com"
+    },
+    {
+      "name": "Global Azure Austria 2023",
+      "when": "May 2023",
+      "month": "2023-05",
+      "where": "",
+      "url": "https://globalazure.at"
+    },
+    {
+      "name": "Gimme-Cloud-Talks-Global-Azure-2023",
+      "when": "May 2023",
+      "month": "2023-05",
+      "where": "",
+      "url": "https://globalazure.net/"
+    },
+    {
+      "name": "DeveloperWeek Europe 2023",
+      "when": "April 2023",
+      "month": "2023-04",
+      "where": "",
+      "url": "https://www.developerweek.com/europe"
+    },
+    {
+      "name": "Devfest Alps 2022",
+      "when": "January 2023",
+      "month": "2023-01",
+      "where": "Turin, Italy",
+      "city": "Turin",
+      "country": "Italy",
+      "lat": 45.0703,
+      "lon": 7.6869,
+      "url": "https://gdg.community.dev/events/details/google-gdg-torino-presents-devfest-alps-2022/"
+    },
+    {
+      "name": "Azure Developer Community Day 2022 (hybrid Edition)",
+      "when": "December 2022",
+      "month": "2022-12",
+      "where": "Munich, Germany",
+      "city": "Munich",
+      "country": "Germany",
+      "lat": 48.1351,
+      "lon": 11.582,
+      "url": "https://azuredev.org"
+    },
+    {
+      "name": "Modern Frontends Live! 2022",
+      "when": "November 2022",
+      "month": "2022-11",
+      "where": "London, United Kingdom",
+      "city": "London",
+      "country": "United Kingdom",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "url": "https://modernfrontends.live"
+    },
+    {
+      "name": "Scottish Summit 2022",
+      "when": "June 2022",
+      "month": "2022-06",
+      "where": "Glasgow, United Kingdom",
+      "city": "Glasgow",
+      "country": "United Kingdom",
+      "lat": 55.8642,
+      "lon": -4.2518,
+      "url": "https://ScottishSummit.com"
+    },
+    {
+      "name": "Global Azure Bootcamp Cologne 2022",
+      "when": "May 2022",
+      "month": "2022-05",
+      "where": "Köln, Germany",
+      "city": "Köln",
+      "country": "Germany",
+      "lat": 50.9375,
+      "lon": 6.9603,
+      "url": "https://www.meetup.com/de-DE/Azure-Cologne-Meetup/events/282895971/"
+    },
+    {
+      "name": "Global Azure Portugal 2022",
+      "when": "May 2022",
+      "month": "2022-05",
+      "where": "",
+      "url": "https://globalazure.pt/"
+    },
+    {
+      "name": "Web Day 2022",
+      "when": "March 2022",
+      "month": "2022-03",
+      "where": "",
+      "url": "https://www.ugidotnet.org/e/2840/Web-Day-2022"
+    },
+    {
+      "name": "DeveloperWeek 2022",
+      "when": "February 2022",
+      "month": "2022-02",
+      "where": "Oakland, California, United States",
+      "city": "Oakland",
+      "country": "United States",
+      "lat": 37.8044,
+      "lon": -122.2712,
+      "url": "https://www.developerweek.com/"
     },
     {
       "name": "CloudWorld 2022",
@@ -724,7 +953,21 @@
       "country": "United States",
       "lat": 37.8044,
       "lon": -122.2712,
-      "url": "https://cloudworldconf.com"
+      "url": "https://www.cloudworldconf.com/"
+    },
+    {
+      "name": "Azure Singapore",
+      "when": "February 2022",
+      "month": "2022-02",
+      "where": "",
+      "url": "https://www.meetup.com/mssgug/"
+    },
+    {
+      "name": "Festive Tech Calendar 2021",
+      "when": "December 2021",
+      "month": "2021-12",
+      "where": "",
+      "url": "https://festivetechcalendar.azurewebsites.net/"
     },
     {
       "name": "DDD 2021",
@@ -735,7 +978,103 @@
       "country": "United Kingdom",
       "lat": 51.4543,
       "lon": -0.9781,
-      "url": "https://developerdeveloperdeveloper.com"
+      "url": "https://www.developerdeveloperdeveloper.com/"
+    },
+    {
+      "name": "WeAreDevelopers JavaScript Congress 2021",
+      "when": "November 2021",
+      "month": "2021-11",
+      "where": "",
+      "url": "https://www.wearedevelopers.com/javascript-congress"
+    },
+    {
+      "name": "Azure Community Bootcamp",
+      "when": "November 2021",
+      "month": "2021-11",
+      "where": "",
+      "url": "https://www.eventbrite.com/e/azure-community-bootcamp-tickets-172942344207"
+    },
+    {
+      "name": "JSTalks Bulgaria 2021",
+      "when": "November 2021",
+      "month": "2021-11",
+      "where": "Sofia, Bulgaria",
+      "city": "Sofia",
+      "country": "Bulgaria",
+      "lat": 42.6977,
+      "lon": 23.3219,
+      "url": "http://www.jstalks.net"
+    },
+    {
+      "name": "Porto Tech Hub Conference 2021",
+      "when": "November 2021",
+      "month": "2021-11",
+      "where": "",
+      "url": "https://portotechhub.com"
+    },
+    {
+      "name": "Azure Community Conference 2021",
+      "when": "October 2021",
+      "month": "2021-10",
+      "where": "",
+      "url": "https://azconf.dev"
+    },
+    {
+      "name": "Cloud Nord 2021",
+      "when": "October 2021",
+      "month": "2021-10",
+      "where": "",
+      "url": "https://cloudnord.fr/"
+    },
+    {
+      "name": "Virtual Azure Community Day #4",
+      "when": "October 2021",
+      "month": "2021-10",
+      "where": "",
+      "url": "https://azureday.community/"
+    },
+    {
+      "name": "Azure Back to School 2021",
+      "when": "September 2021",
+      "month": "2021-09",
+      "where": "",
+      "url": "https://azurebacktoschool.tech/"
+    },
+    {
+      "name": "PWA Pilipinas Anniversary Month 2021",
+      "when": "August 2021",
+      "month": "2021-08",
+      "where": "",
+      "url": "https://pwapilipinas.org"
+    },
+    {
+      "name": "JSTalks Bulgaria 2020",
+      "when": "November 2020",
+      "month": "2020-11",
+      "where": "Sofia, Bulgaria",
+      "city": "Sofia",
+      "country": "Bulgaria",
+      "lat": 42.6977,
+      "lon": 23.3219,
+      "url": "http://www.jstalks.net"
+    },
+    {
+      "name": "JSTalks Bulgaria 2019",
+      "when": "November 2019",
+      "month": "2019-11",
+      "where": "Sofia, Bulgaria",
+      "city": "Sofia",
+      "country": "Bulgaria",
+      "lat": 42.6977,
+      "lon": 23.3219,
+      "url": "http://www.jstalks.net"
+    },
+    {
+      "name": "WeAreDevelopers 2018",
+      "when": "May 2018",
+      "month": "2018-05",
+      "where": "",
+      "url": "https://www.wearedevelopers.com"
     }
   ]
 }
