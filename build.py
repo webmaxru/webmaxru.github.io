@@ -18,10 +18,10 @@ SECTIONS = [
     ("builds", "Products that are live", "Things I built and shipped — calculators, scanners and sites people (and agents) use."),
     ("maintains", "Open source I keep alive", "Agent skill sets, awesome lists and libraries I maintain in the open."),
     ("writes", "Books", "Books on AI agents and the web. Read free online; the WebMCP book also sells as PDF/EPUB."),
-    ("presents", "Talks & sessions", "Where I have presented — map, list, and machine-readable session data."),
+    ("presents", "Talks & sessions", "Conferences where I present, and the talks I give."),
     ("experiments", "The lab bench", "Experiments and prototypes. Some graduate to builds/; most teach me something and stay here."),
     ("posts", "Posts", "Notes on agent-ready websites, WebMCP, APM and AI-native development."),
-    ("works", "CV", "Work history, skills and links — the structured version."),
+    ("works", "CV", "Work history, skills and links."),
 ]
 COLORS = {"builds": "#ffcf4d", "maintains": "#7dd3a8", "writes": "#f9a8c9",
           "presents": "#93b8ff", "experiments": "#c4b5fd", "posts": "#fda4af", "works": "#fcd34d"}
@@ -200,7 +200,7 @@ class Site:
 <main id="main" class="window-body">
 {body}
 </main>
-<div class="statusbar"><span>{esc(status)}</span><span>no JS required</span><span><a href="/llms.txt">llms.txt</a></span><span><a href="/data/search-index.json">data/</a></span></div>
+<div class="statusbar"><span>{esc(status)}</span></div>
 </div>
 </div>
 <footer class="site">
@@ -315,10 +315,10 @@ def world_map(sessions):
             if any(a <= lon <= c and b <= lat <= d for a, b, c, d in land):
                 x, y = xy(lat, lon)
                 dots.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="2.6" fill="#9db9dd"/>')
-    pins, seen = [], {}
+    pins, seen = [], set()
     for s in sessions:
-        key = (round(s["lat"], 1), round(s["lon"], 1)); seen[key] = seen.get(key, 0) + 1
-    for s in sessions:
+        if s["city"] in seen: continue
+        seen.add(s["city"])
         x, y = xy(s["lat"], s["lon"])
         label = f'{s["city"]}, {s["country"]}'
         pins.append(f'<g><title>{esc(s["title"])} — {esc(label)}</title>'
@@ -382,9 +382,9 @@ def main():
 <ul class="folders">{folders}</ul>
 <h2>Start here</h2>
 <ul class="cards">{''.join(card_html(c) for c in featured)}</ul>
-<p>Agents: read <a href="/llms.txt">llms.txt</a>, browse <a href="/data/search-index.json">/data/</a>, or call this site's WebMCP tools (<code>search_site</code>, <code>list_sections</code>, <code>get_sessions</code>).</p>"""
+"""
     site.write("index.html", site.shell(path="/", title=cfg["title"], desc=cfg["description"],
-               body=body, crumbs=[("", "")], status=f"{len(SECTIONS)} folders · {len(index)} indexed items",
+               body=body, crumbs=[("", "")], status=f"{len(SECTIONS)} folders",
                og_type="profile", og_image="home",
                jsonld=[site.profile_ld("/", "home"), site.website_ld()]), today)
 
@@ -406,32 +406,45 @@ def main():
             jsonld=[books_ld(site, cards) if s == "writes"
                     else itemlist_ld(site, f"Maxim Salnikov — {s}", cards)]), today)
 
-    # presents — 95 Sessionize session titles + 7 past events (no invented dates/coords)
+    # presents — events + session repertoire
     sess = sessions["sessions"]; events = sessions.get("events", [])
-    ev_rows = "".join(f'<tr><td>{esc(x["when"])}</td><td>{esc(x["name"])}</td>'
-                      f'<td>{esc(x.get("city",""))}{", " + esc(x["country"]) if x.get("country") else ""}</td></tr>'
-                      for x in events)
+    upcoming = [x for x in events if x.get("upcoming")]
+    past = [x for x in events if not x.get("upcoming")]
+    def ev_rows(rows):
+        out = []
+        for x in rows:
+            name = (f'<a href="{esc(x["url"])}" rel="noopener">{esc(x["name"])}</a>'
+                    if x.get("url") else esc(x["name"]))
+            place = x.get("where") or ", ".join(v for v in [x.get("city",""), x.get("country","")] if v)
+            out.append(f'<tr><td>{esc(x["when"])}</td><td>{name}</td><td>{esc(place)}</td></tr>')
+        return "".join(out)
     sess_items = "".join(f'<li>{esc(x["title"])} <span class="tag">{esc(x["type"])}</span></li>' for x in sess)
     body = f"""<p class="kicker">~/presents</p><h1>presents/</h1>
-<p class="lede">{len(sess)} session titles in the repertoire and {len(events)} past events, from <a href="https://sessionize.com/maxim-salnikov/" rel="noopener">Sessionize</a>. Sessionize publishes no session-to-event mapping, exact dates or planned events, so none are invented here. Data: <a href="/data/sessions.json">sessions.json</a> — export with <code>tools/sessionize-export.py</code>.</p>
+<p class="lede">I present on AI agents, WebMCP and AI-native development at conferences worldwide. Full profile on <a href="https://sessionize.com/maxim-salnikov/" rel="noopener">Sessionize</a>.</p>
 {world_map([{**x, "title": x["name"]} for x in events if "lat" in x])}
+<h2>Upcoming</h2>
+<table><caption class="skip">Upcoming events</caption>
+<thead><tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">Place</th></tr></thead>
+<tbody>{ev_rows(upcoming)}</tbody></table>
 <h2>Past events</h2>
 <table><caption class="skip">Past events</caption>
 <thead><tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">Place</th></tr></thead>
-<tbody>{ev_rows}</tbody></table>
-<h2>Session repertoire ({len(sess)})</h2>
+<tbody>{ev_rows(past)}</tbody></table>
+<h2>Talks &amp; sessions ({len(sess)})</h2>
 <ul class="postlist">{sess_items}</ul>"""
     site.write("presents/index.html", site.shell(
         path="/presents/", title="presents/ — Maxim Salnikov",
-        desc="Maxim Salnikov's talks: 95 Sessionize session titles, 7 past events, map and machine-readable data.",
-        body=body, crumbs=[("presents", None)], status=f"{len(sess)} sessions · {len(events)} events",
+        desc="Maxim Salnikov presenting: upcoming and past conferences, talks and sessions on AI agents and WebMCP.",
+        body=body, crumbs=[("presents", None)], status=f"{len(events)} events · {len(sess)} sessions",
         og_image="presents",
         jsonld=[{"@context": "https://schema.org", "@type": "ItemList", "name": "Presentation sessions",
                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["title"],
                                       "url": x["url"]} for i, x in enumerate(sess)]},
-                {"@context": "https://schema.org", "@type": "ItemList", "name": "Past events",
+                {"@context": "https://schema.org", "@type": "ItemList", "name": "Events",
                  "itemListElement": [{"@type": "ListItem", "position": i + 1,
                                       "item": {"@type": "Event", "name": x["name"], "startDate": x["month"],
+                                               "eventStatus": "https://schema.org/EventScheduled",
+                                               **({"url": x["url"]} if x.get("url") else {}),
                                                "location": {"@type": "Place", "name": x.get("where") or x.get("city", "")},
                                                "performer": {"@type": "Person", "name": cfg["name"]}}}
                                      for i, x in enumerate(events)]}]), today)
@@ -441,7 +454,7 @@ def main():
                     f'<h3><a href="/posts/{p["slug"]}/">{esc(p["title"])}</a></h3>'
                     f'<p>{esc(p["description"])}</p></li>' for p in posts)
     body = f"""<p class="kicker">~/posts</p><h1>posts/</h1>
-<p class="lede">Markdown in <code>posts/</code>, HTML out. Subscribe via <a href="/feed.xml">RSS</a>.</p>
+<p class="lede">Notes on agent-ready websites, WebMCP, APM and AI-native development. Subscribe via <a href="/feed.xml">RSS</a>.</p>
 <ul class="postlist">{items}</ul>"""
     site.write("posts/index.html", site.shell(
         path="/posts/", title="posts/ — Maxim Salnikov",
@@ -483,7 +496,6 @@ def main():
                if r.get("highlights") else "") + "</li>" for r in rows) + "</ul>"
     body = f"""<p class="kicker">~/works</p><h1>works/</h1>
 <p class="lede">{esc(cv['headline'])}</p>
-<p>Machine-readable copy: <a href="/data/cv.json">/data/cv.json</a>.</p>
 <h2>Experience</h2>{timeline(cv['roles'])}
 <h2>Education</h2>{timeline(cv['education'])}
 <h2>Community</h2><ul>{''.join(f'<li>{esc(x)}</li>' for x in cv.get('community', []))}</ul>
@@ -497,20 +509,20 @@ def main():
 
     site.write("privacy/index.html", site.shell(
         path="/privacy/", title="privacy/ — salnikov.no",
-        desc="Privacy on salnikov.no: a static site, no cookies, no tracking in this build.",
+        desc="Privacy on salnikov.no.",
         body=f"""<p class="kicker">~/privacy</p><h1>privacy/</h1>
-<p class="lede">This is a static site. This build sets no cookies and runs no analytics or tracking scripts; the only JavaScript enhances search and registers read-only WebMCP tools. One exception by path: the agentprose documentation under /agentprose/ is a separate build and uses cookieless PostHog analytics in the AgentProse project (no cookies, no session recording).</p>
-<p>Hosting (GitHub Pages) may log requests under its own policy. Links to other sites (books, Gumroad, LinkedIn, project subdomains) are governed by those sites' policies.</p>
+<p class="lede">This site sets no cookies and runs no analytics or tracking. The agentprose documentation under /agentprose/ uses cookieless PostHog analytics (no cookies, no session recording).</p>
+<p>The hosting provider may log requests under its own policy. Links to other sites (books, Gumroad, LinkedIn, project subdomains) are governed by those sites' policies.</p>
 <p>Contact: <a href="mailto:{esc(cfg['email'])}">{esc(cfg['email'])}</a>. Security contact: <a href="/.well-known/security.txt">security.txt</a>.</p>""",
         crumbs=[("privacy", None)], status="privacy", jsonld=[]), today)
 
     site.write("terms/index.html", site.shell(
         path="/terms/", title="terms/ — salnikov.no",
-        desc="Terms for salnikov.no: a personal static site, content as-is, external services under their own terms.",
+        desc="Terms for salnikov.no.",
         body=f"""<p class="kicker">~/terms</p><h1>terms/</h1>
 <p class="lede">salnikov.no is Maxim Salnikov's personal site. Content here is provided as-is, for information; it is not professional advice, and it may change or disappear without notice.</p>
 <p>Books, tools and services linked from here are governed by their own terms — for example, purchases run through Gumroad under Gumroad's terms, and open-source projects under the licence in each repository. Nothing on this site grants a licence to its content beyond what a linked repository or book page states.</p>
-<p>Agents are welcome: see <a href="/llms.txt">llms.txt</a> and <a href="/robots.txt">robots.txt</a> for the machine-readable map and crawler policy. Privacy is covered in <a href="/privacy/">privacy/</a>.</p>
+<p>Privacy is covered in <a href="/privacy/">privacy/</a>.</p>
 <p>Contact: <a href="mailto:{esc(cfg['email'])}">{esc(cfg['email'])}</a>.</p>""",
         crumbs=[("terms", None)], status="terms", jsonld=[]), today)
 
@@ -589,7 +601,7 @@ def main():
              f"- [projects.json]({base}/data/projects.json): builds/maintains/writes/experiments",
              f"- [sessions.json]({base}/data/sessions.json): presentation sessions",
              f"- [cv.json]({base}/data/cv.json): CV", f"- [sections.json]({base}/data/sections.json)",
-             f"- [privacy]({base}/privacy/): no cookies, no tracking in this build",
+             f"- [privacy]({base}/privacy/): privacy policy",
              f"- [terms]({base}/terms/): personal site, content as-is",
              "", "WebMCP tools on this site: search_site, list_sections, get_sessions.", ""]
     (out / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
