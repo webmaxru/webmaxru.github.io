@@ -1,5 +1,4 @@
 {
-  "_note": "Real Sessionize repertoire (95 session titles) + 7 past events, fetched 2026-12-30 from https://sessionize.com/maxim-salnikov/. No session-event mapping, exact dates or planned events are published there, so none are invented: sessions carry titles only; events carry month/year and, where the city is known, city coordinates for the map.",
   "source": "https://sessionize.com/maxim-salnikov/",
   "headline": "Agentic AI Solution Engineer at Microsoft, Tech Communities Lead, Keynote Speaker",
   "location": "Oslo, Norway",
@@ -577,14 +576,101 @@
   ],
   "events": [
     {
+      "name": "AI Software Factory Summit 2027",
+      "when": "February 2027",
+      "month": "2027-02",
+      "where": "Miami, Florida, United States",
+      "city": "Miami",
+      "country": "United States",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "url": "https://moderne.ai/ai-software-factory",
+      "upcoming": true
+    },
+    {
+      "name": "Agentic Engineering Days Zurich 2026",
+      "when": "November 2026",
+      "month": "2026-11",
+      "where": "Zürich, Switzerland",
+      "city": "Zürich",
+      "country": "Switzerland",
+      "lat": 47.3769,
+      "lon": 8.5417,
+      "url": "https://sessionize.com/agentic-engineering-days-zurich-2026/"
+    },
+    {
+      "name": "Techorama 2026 Netherlands",
+      "when": "October 2026",
+      "month": "2026-10",
+      "where": "Utrecht, The Netherlands",
+      "city": "Utrecht",
+      "country": "Netherlands",
+      "lat": 52.0907,
+      "lon": 5.1214,
+      "url": "https://sessionize.com/techorama-2026-netherlands/"
+    },
+    {
+      "name": "Gthub Dev Days Oslo",
+      "when": "October 2026",
+      "month": "2026-10",
+      "where": "Oslo, Norway",
+      "city": "Oslo",
+      "country": "Norway",
+      "lat": 59.9139,
+      "lon": 10.7522,
+      "url": "https://sessionize.com/gthub-dev-days-oslo/"
+    },
+    {
+      "name": "next.app devCon",
+      "when": "October 2026",
+      "month": "2026-10",
+      "where": "Berlin, Germany",
+      "city": "Berlin",
+      "country": "Germany",
+      "lat": 52.52,
+      "lon": 13.405,
+      "url": "https://sessionize.com/nextapp26"
+    },
+    {
+      "name": "DeveloperWeek 2026",
+      "when": "February 2026",
+      "month": "2026-02",
+      "where": "San Jose, California, United States",
+      "city": "San Jose",
+      "country": "United States",
+      "lat": 37.3387,
+      "lon": -121.8853,
+      "url": "https://sessionize.com/developerweek-2026"
+    },
+    {
       "name": "AI Community Conference - AICO Dubai",
       "when": "December 2025",
       "month": "2025-12",
-      "where": null,
+      "where": "Dubai, United Arab Emirates",
       "city": "Dubai",
       "country": "United Arab Emirates",
       "lat": 25.2048,
       "lon": 55.2708
+    },
+    {
+      "name": "DevFest Berlin 2025",
+      "when": "November 2025",
+      "month": "2025-11",
+      "where": "Berlin, Germany",
+      "city": "Berlin",
+      "country": "Germany",
+      "lat": 52.52,
+      "lon": 13.405
+    },
+    {
+      "name": "NIC Rebel Edition",
+      "when": "October 2025",
+      "month": "2025-10",
+      "where": "Oslo, Norway",
+      "city": "Oslo",
+      "country": "Norway",
+      "lat": 59.9139,
+      "lon": 10.7522
     },
     {
       "name": "TDC 2025",
@@ -594,7 +680,8 @@
       "city": "Trondheim",
       "country": "Norway",
       "lat": 63.4305,
-      "lon": 10.3951
+      "lon": 10.3951,
+      "url": "https://2025.trondheimdc.no"
     },
     {
       "name": "jsday 2025",
@@ -604,13 +691,14 @@
       "city": "Bologna",
       "country": "Italy",
       "lat": 44.4949,
-      "lon": 11.3426
+      "lon": 11.3426,
+      "url": "https://2025.jsday.it"
     },
     {
       "name": "Global AI Bootcamp Oslo 2025",
       "when": "April 2025",
       "month": "2025-04",
-      "where": null,
+      "where": "Oslo, Norway",
       "city": "Oslo",
       "country": "Norway",
       "lat": 59.9139,
@@ -624,7 +712,8 @@
       "city": "Santa Clara",
       "country": "United States",
       "lat": 37.3541,
-      "lon": -121.9552
+      "lon": -121.9552,
+      "url": "https://aidevworld.com"
     },
     {
       "name": "CloudWorld 2022",
@@ -634,7 +723,8 @@
       "city": "Oakland",
       "country": "United States",
       "lat": 37.8044,
-      "lon": -122.2712
+      "lon": -122.2712,
+      "url": "https://cloudworldconf.com"
     },
     {
       "name": "DDD 2021",
@@ -644,8 +734,8 @@
       "city": "Reading",
       "country": "United Kingdom",
       "lat": 51.4543,
-      "lon": -0.9781
+      "lon": -0.9781,
+      "url": "https://developerdeveloperdeveloper.com"
     }
-  ],
-  "planned": []
+  ]
 }

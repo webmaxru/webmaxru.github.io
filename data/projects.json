@@ -1,5 +1,4 @@
 {
-  "_note": "Real data integrated 2026-12-30 from current salnikov.no projects.json + research. nordlys/qravn use brief domains nordlys.salnikov.no/qravn.salnikov.no; current site links nordlys.isainative.dev/qravn.isainative.dev — discrepancy flagged for Maxim (DNS/canonical to confirm). Launchpane preserved from current Applications.",
   "builds": [
     {
       "description": "Free Norwegian children's-birthday calculator: how much food you need, plus an age-aware shopping list for guests, drinks, tableware and decorations. Agent-ready, with WebMCP tools.",
@@ -22,8 +21,7 @@
         "norway"
       ],
       "url": "https://nordlys.salnikov.no",
-      "source": "https://github.com/webmaxru/nordlys-i-natt",
-      "_domain_note": "Brief domain nordlys.salnikov.no; current site live URL is https://nordlys.isainative.dev — confirm canonical/DNS before launch."
+      "source": "https://github.com/webmaxru/nordlys-i-natt"
     },
     {
       "description": "Read a QR link before your camera app opens it, with offline-first checks in Norwegian and English.",
@@ -34,8 +32,7 @@
         "qr"
       ],
       "url": "https://qravn.salnikov.no",
-      "source": "https://github.com/webmaxru/qravn",
-      "_domain_note": "Brief domain qravn.salnikov.no; current site live URL is https://qravn.isainative.dev — confirm canonical/DNS before launch."
+      "source": "https://github.com/webmaxru/qravn"
     },
     {
       "description": "Is AI-Native: scan a site for agent-readiness, get a score out of 100 by layer, and join the AI-Native League leaderboard.",
@@ -78,8 +75,7 @@
         "macos",
         "native"
       ],
-      "status": "live",
-      "_note": "Preserved from current site Applications; card links the launchpane.salnikov.no subdomain (source: webmaxru/Launchpane)."
+      "status": "live"
     }
   ],
   "experiments": [
